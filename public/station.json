@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Lanceros Stereo",
+  "frequency": "94.1 FM",
+  "fullName": "Lanceros Stereo 94.1 FM",
+  "tagline": "Dios, vida y alegría",
+  "motto": "Sintonizados con el progreso",
+  "slogan": "De ruana por Boyacá",
+  "origin": "https://www.lancerosfm.com",
+  "stream": {
+    "audio": "https://stream.zeno.fm/jz1bfxan45kuv",
+    "metadata": "https://api.zeno.fm/mounts/metadata/subscribe/jz1bfxan45kuv"
+  },
+  "address": {
+    "street": "Calle 4 # 5-93",
+    "city": "Tuta",
+    "region": "Boyacá",
+    "postalCode": "150401",
+    "country": "CO",
+    "countryName": "Colombia",
+    "latitude": 5.6892,
+    "longitude": -73.22803,
+    "mapsUrl": "https://maps.app.goo.gl/fZg7bTQHtSB2Tu9c6"
+  },
+  "contact": {
+    "phone": "+573102688737",
+    "phoneDisplay": "310 268 8737",
+    "email": "radiolanceros@hotmail.com",
+    "whatsapp": "573102688737",
+    "whatsappMessage": "Hola, quiero solicitar la canción: "
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/LancerosStereo",
+    "instagram": "https://www.instagram.com/rlan.ceros941/",
+    "tiktok": "https://www.tiktok.com/@94.1lanceros"
+  }
+}

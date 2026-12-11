@@ -140,7 +140,7 @@ src/
     ├── app.routes.ts           Rutas
     ├── app.routes.server.ts    Qué se prerenderiza
     │
-    ├── station/                Datos de la emisora y del equipo
+    ├── station/                Datos de la emisora (leídos de public/station.json) y del equipo
     ├── player/
     │   ├── radio-player.ts     Audio, reconexión, metadatos, MediaSession
     │   ├── track.ts            Tipos y lectura del título al aire
@@ -236,7 +236,7 @@ Con ese archivo en la raíz, `npm run test:coverage` seguido de `npx sonar-scann
 
 ## Editar el contenido
 
-- Teléfono, dirección, redes, lema y URLs del stream: `src/app/station/station.ts`.
+- Teléfono, dirección, redes, lema y URLs del stream: `public/station.json`. El sitio lo importa al compilar y lo publica en `/station.json`, de donde lo lee la app móvil: un cambio aquí llega a los dos. Se pueden cambiar valores y agregar campos, pero no quitar ni renombrar los que hay, porque las apps instaladas los siguen pidiendo; `station.spec.ts` revisa lo que la app necesita. La app aplica los cambios la próxima vez que se abre.
 - Equipo de locución: `src/app/station/team.ts`. Está vacío a propósito porque nombra personas reales; al agregar entradas, la sección aparece sola en «Nosotros».
 - Logo: los originales están en `public/img/brand/`. Si cambia, hay que regenerar los derivados de 256 y 512 px (AVIF, WebP y PNG) en `public/img/`, que es lo único que entra en la caché del service worker.
 - Capturas de este README: `docs/screenshots/`, tomadas de la compilación de producción a 1440 × 900 y 390 × 844 (×2). Están fuera de `public/` para que no se publiquen con el sitio.
@@ -262,7 +262,7 @@ Los archivos con hash se sirven con caché inmutable de un año; el HTML se reva
 | `lancerosfm.online`     | Production (redirige `vercel.json`) | Dominio anterior; lleva al principal |
 | `www.lancerosfm.online` | Production (redirige `vercel.json`) | Dominio anterior; lleva al principal |
 
-El dominio principal tiene que coincidir con `origin` en `station.ts`, con `public/sitemap.xml` y con `public/robots.txt`: de ahí salen la URL canónica y las que lee Google.
+El dominio principal tiene que coincidir con `origin` en `public/station.json`, con `public/sitemap.xml` y con `public/robots.txt`: de ahí salen la URL canónica y las que lee Google.
 
 **Por qué el dominio anterior no redirige desde el panel de Vercel.** Quien visitó `lancerosfm.online` tiene el service worker instalado, y este sirve la portada desde caché sin tocar la red, así que nunca ve una redirección. La única forma de sacarlo es su propia regla de seguridad: se desinstala y borra la caché cuando `ngsw.json` responde 404. Una redirección del panel impide que llegue ese 404 (el navegador la trata como falta de conexión), por eso las reglas están en `vercel.json`:
 
